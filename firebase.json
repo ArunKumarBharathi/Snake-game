@@ -1,22 +1,24 @@
 {
-  "hosting": [{
-    "target":"snake-game-207d1",
-    "public": "./",
+  "hosting": {
+    "target": "snakeyy",
+    "public": "dist",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      }
     ]
   },
-  {
-    "target":"snakeyy",
-    "public": "./",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ]
-  }],
   "emulators": {
     "hosting": {
       "port": 5003

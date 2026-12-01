@@ -2,34 +2,32 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake game</title>
-    <script src="index.js" defer type="module"></script>
-    <link rel="stylesheet" href="index.css">
-    <link rel="icon" href="image/snake.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06090E" />
+  <meta name="description"
+    content="Snakeyy — a glowing, wrap-around snake game. Arrow keys, WASD, swipe, or the on-screen pad." />
+
+  <title>Snakeyy</title>
+
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Snakeyy" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" />
 </head>
 
-<body style="background-color: #110621;">
-    <div class="snake">
-        <div style="margin-top: 150px;">
-            <canvas id="canvas" />
-        </div>
-        <div class="border">
-            <h1 style="color: white;">Score : <span id="counter"></span> </h1>
-        </div>
-    </div>
-
-    <div id="modal" class="modal">
-        <!-- Modal content -->
-        <div class="modal-content">
-            <!-- <span class="close" style="color: white;">&times;</span> -->
-            <h1 class="game-over">Game Over!</h1>
-            <h1 class="game-score">Your Score : <span id="final-score"></span> </h1>
-            <button class="btn" id="btn">Play Again!</button>
-        </div>
-    </div>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 
 </html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06090E" />
+  <title>Lost a tail · Snakeyy</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Spline+Sans+Mono:wght@400;500&display=swap" />
+
+  <style>
+    :root {
+      --void: #06090E;
+      --panel: #0C121B;
+      --panel-2: #101823;
+      --edge: rgba(146, 186, 196, .15);
+      --hair: rgba(146, 186, 196, .11);
+      --text: #E9EFF7;
+      --dim: #9BB2BC;
+      --faint: #6C8490;
+      --rose: #FF7D94;
+      --mint: #45E0A8;
+      color-scheme: dark;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--void);
+      color: var(--text);
+      font-family: 'Archivo', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: fixed;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+
+    .glow--rose {
+      top: -14vh; left: -10vw;
+      width: 46vw; height: 46vw; min-width: 320px; min-height: 320px;
+      background: radial-gradient(circle, rgba(255, 125, 148, .20), transparent 68%);
+    }
+
+    .glow--mint {
+      bottom: -18vh; right: -12vw;
+      width: 52vw; height: 52vw; min-width: 340px; min-height: 340px;
+      background: radial-gradient(circle, rgba(69, 224, 168, .16), transparent 68%);
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(420px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 38px 28px 30px;
+      border-radius: 22px;
+      border: 1px solid var(--edge);
+      background:
+        radial-gradient(120% 90% at 50% -20%, rgba(255, 125, 148, .16), transparent 62%),
+        linear-gradient(170deg, var(--panel-2), var(--panel));
+      box-shadow:
+        0 40px 90px -30px rgba(0, 0, 0, .95),
+        0 0 70px -20px rgba(255, 125, 148, .3),
+        inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+
+    .code {
+      font-family: 'Spline Sans Mono', ui-monospace, monospace;
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--mint);
+      text-shadow: 0 0 18px rgba(69, 224, 168, .55);
+    }
+
+    h1 {
+      margin: 10px 0 8px;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -.035em;
+      background: linear-gradient(100deg, var(--text), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      max-width: 34ch;
+      font-size: .94rem;
+      line-height: 1.55;
+      color: var(--dim);
+      text-wrap: balance;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+      margin: 26px 0;
+    }
+
+    .dots span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 12px rgba(255, 125, 148, .8);
+      animation: slither 1.4s ease-in-out infinite;
+    }
+
+    .dots span:nth-child(2) { animation-delay: .12s; opacity: .85; }
+    .dots span:nth-child(3) { animation-delay: .24s; opacity: .7; }
+    .dots span:nth-child(4) { animation-delay: .36s; opacity: .55; }
+    .dots span:nth-child(5) {
+      background: var(--mint);
+      box-shadow: 0 0 14px rgba(69, 224, 168, .85);
+      animation-delay: .48s;
+    }
+
+    @keyframes slither {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    a {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 125, 148, .4);
+      background: linear-gradient(170deg, rgba(255, 125, 148, .2), rgba(255, 125, 148, .07));
+      font-weight: 700;
+      letter-spacing: -.015em;
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 0 34px -10px rgba(255, 125, 148, .65), inset 0 1px 0 rgba(255, 255, 255, .08);
+      transition: background .2s, box-shadow .2s, transform .12s;
+    }
+
+    a:hover {
+      background: linear-gradient(170deg, rgba(255, 125, 148, .3), rgba(255, 125, 148, .12));
+      box-shadow: 0 0 44px -8px rgba(255, 125, 148, .8), inset 0 1px 0 rgba(255, 255, 255, .1);
+    }
+
+    a:active { transform: translateY(1px); }
+
+    .note {
+      margin-top: 14px;
+      font-family: 'Spline Sans Mono', ui-monospace, monospace;
+      font-size: .68rem;
+      color: var(--faint);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dots span { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow glow--rose" aria-hidden="true"></div>
+  <div class="glow glow--mint" aria-hidden="true"></div>
+
+  <main class="card">
+    <span class="code">Error 404</span>
+    <h1>This path leads nowhere</h1>
+    <p>The edges of the board wrap around. The edges of this site, it turns out, do not.</p>
+
+    <div class="dots" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <a href="/">Back to the game</a>
+    <p class="note">snakeyy.web.app</p>
+  </main>
+</body>
+
+</html>

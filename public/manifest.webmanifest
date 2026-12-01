@@ -1,0 +1,18 @@
+{
+  "name": "Snakeyy",
+  "short_name": "Snakeyy",
+  "description": "A wrap-around snake game. Swipe or use the pad to steer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06090E",
+  "theme_color": "#06090E",
+  "categories": ["games"],
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}
